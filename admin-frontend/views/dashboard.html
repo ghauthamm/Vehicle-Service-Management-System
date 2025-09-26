@@ -1,0 +1,126 @@
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="h3">Dashboard</h1>
+            <p class="text-muted">Overview of your vehicle service business</p>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="stat-card">
+                <h3>{{stats.totals.users || 0}}</h3>
+                <p><i class="fas fa-users"></i> Total Users</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <h3>{{stats.totals.vehicles || 0}}</h3>
+                <p><i class="fas fa-car"></i> Vehicles</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <h3>{{stats.totals.bookings || 0}}</h3>
+                <p><i class="fas fa-calendar-check"></i> Bookings</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <h3>{{stats.totals.services || 0}}</h3>
+                <p><i class="fas fa-tools"></i> Services</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Monthly Stats -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-chart-line"></i> This Month</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-6 text-center">
+                            <h4 class="text-primary">{{stats.monthly.bookings || 0}}</h4>
+                            <p class="text-muted">New Bookings</p>
+                        </div>
+                        <div class="col-6 text-center">
+                            <h4 class="text-success">₹{{stats.monthly.revenue || 0}}</h4>
+                            <p class="text-muted">Revenue</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-chart-pie"></i> Booking Status</h5>
+                </div>
+                <div class="card-body">
+                    <div ng-repeat="stat in stats.bookingStats">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>{{stat._id}}</span>
+                            <span class="badge bg-primary">{{stat.count}}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Bookings -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-clock"></i> Recent Bookings</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Booking ID</th>
+                                    <th>Customer</th>
+                                    <th>Vehicle</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="booking in stats.recentBookings">
+                                    <td>{{booking.bookingId}}</td>
+                                    <td>{{booking.user.firstName}} {{booking.user.lastName}}</td>
+                                    <td>{{booking.vehicle.make}} {{booking.vehicle.model}}</td>
+                                    <td>{{booking.appointmentDate | date:'MMM d, y'}}</td>
+                                    <td>
+                                        <span class="badge" ng-class="{
+                                            'bg-success': booking.status === 'Completed',
+                                            'bg-info': booking.status === 'Confirmed',
+                                            'bg-warning': booking.status === 'In Progress',
+                                            'bg-secondary': booking.status === 'Pending',
+                                            'bg-danger': booking.status === 'Cancelled'
+                                        }">{{booking.status}}</span>
+                                    </td>
+                                    <td>₹{{booking.totalAmount}}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading -->
+    <div ng-if="loading" class="loading-spinner">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,116 @@
+<div class="container-fluid">
+    <div class="row min-vh-100">
+        <div class="col-md-6 d-flex align-items-center justify-content-center bg-success">
+            <div class="text-center text-white">
+                <i class="fas fa-user-plus fa-4x mb-4"></i>
+                <h2 class="display-5 fw-bold mb-3">Join Us Today!</h2>
+                <p class="lead">Create your account to start booking vehicle services</p>
+            </div>
+        </div>
+        <div class="col-md-6 d-flex align-items-center justify-content-center">
+            <div class="w-100" style="max-width: 450px;">
+                <div class="card border-0 shadow">
+                    <div class="card-body p-5">
+                        <h3 class="card-title text-center mb-4">Create Account</h3>
+                        
+                        <form ng-submit="register()" novalidate>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="firstName" class="form-label">First Name</label>
+                                    <input type="text" class="form-control" id="firstName" 
+                                           ng-model="registerData.firstName" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="lastName" class="form-label">Last Name</label>
+                                    <input type="text" class="form-control" id="lastName" 
+                                           ng-model="registerData.lastName" required>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email Address</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="fas fa-envelope"></i>
+                                    </span>
+                                    <input type="email" class="form-control" id="email" 
+                                           ng-model="registerData.email" required>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">Phone Number</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="fas fa-phone"></i>
+                                    </span>
+                                    <input type="tel" class="form-control" id="phone" 
+                                           ng-model="registerData.phone" 
+                                           pattern="[0-9]{10}" required>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Password</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="fas fa-lock"></i>
+                                    </span>
+                                    <input type="password" class="form-control" id="password" 
+                                           ng-model="registerData.password" 
+                                           minlength="6" required>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="confirmPassword" class="form-label">Confirm Password</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="fas fa-lock"></i>
+                                    </span>
+                                    <input type="password" class="form-control" id="confirmPassword" 
+                                           ng-model="registerData.confirmPassword" required>
+                                </div>
+                            </div>
+                            
+                            <!-- Address (Optional) -->
+                            <div class="mb-4">
+                                <label class="form-label">Address (Optional)</label>
+                                <div class="row">
+                                    <div class="col-12 mb-2">
+                                        <input type="text" class="form-control" placeholder="Street Address" 
+                                               ng-model="registerData.address.street">
+                                    </div>
+                                    <div class="col-md-6 mb-2">
+                                        <input type="text" class="form-control" placeholder="City" 
+                                               ng-model="registerData.address.city">
+                                    </div>
+                                    <div class="col-md-6 mb-2">
+                                        <input type="text" class="form-control" placeholder="State" 
+                                               ng-model="registerData.address.state">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <input type="text" class="form-control" placeholder="ZIP Code" 
+                                               ng-model="registerData.address.zipCode">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-success w-100 mb-3" ng-disabled="loading">
+                                <span ng-if="loading" class="spinner-border spinner-border-sm me-2"></span>
+                                <i class="fas fa-user-plus me-2" ng-if="!loading"></i>
+                                Create Account
+                            </button>
+                        </form>
+                        
+                        <div class="text-center">
+                            <p class="mb-0">Already have an account? 
+                                <a href="#!/login" class="text-decoration-none">Sign in here</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

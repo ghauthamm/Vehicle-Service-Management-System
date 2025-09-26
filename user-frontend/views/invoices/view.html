@@ -1,0 +1,151 @@
+<div class="container py-4">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <!-- Invoice Header -->
+            <div class="card" ng-if="invoice">
+                <div class="card-header bg-primary text-white">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <h4 class="mb-0">
+                                <i class="fas fa-file-invoice"></i>
+                                Invoice {{invoice.invoiceNumber}}
+                            </h4>
+                        </div>
+                        <div class="col-auto">
+                            <span class="badge bg-{{getPaymentStatusClass(invoice.paymentStatus)}} fs-6">
+                                {{invoice.paymentStatus}}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <!-- Invoice Details -->
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <h6 class="text-muted mb-2">Bill To:</h6>
+                            <address>
+                                <strong>{{invoice.user.firstName}} {{invoice.user.lastName}}</strong><br>
+                                {{invoice.user.email}}<br>
+                                <span ng-if="invoice.user.phone">{{invoice.user.phone}}<br></span>
+                                <span ng-if="invoice.user.address">{{invoice.user.address}}</span>
+                            </address>
+                        </div>
+                        <div class="col-md-6 text-md-end">
+                            <h6 class="text-muted mb-2">Invoice Details:</h6>
+                            <p class="mb-1"><strong>Invoice Date:</strong> {{formatDate(invoice.createdAt)}}</p>
+                            <p class="mb-1"><strong>Due Date:</strong> {{formatDate(invoice.dueDate)}}</p>
+                            <p class="mb-1" ng-if="invoice.booking">
+                                <strong>Booking ID:</strong> {{invoice.booking.bookingId}}
+                            </p>
+                            <p class="mb-0" ng-if="invoice.booking">
+                                <strong>Service Date:</strong> {{formatDate(invoice.booking.appointmentDate)}}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Items Table -->
+                    <div class="table-responsive mb-4">
+                        <table class="table table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Service</th>
+                                    <th class="text-center">Quantity</th>
+                                    <th class="text-end">Unit Price</th>
+                                    <th class="text-end">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="item in invoice.items">
+                                    <td>
+                                        <strong>{{item.serviceName}}</strong>
+                                        <div ng-if="item.service.description" class="text-muted small">
+                                            {{item.service.description}}
+                                        </div>
+                                    </td>
+                                    <td class="text-center">{{item.quantity}}</td>
+                                    <td class="text-end">{{formatCurrency(item.unitPrice)}}</td>
+                                    <td class="text-end">{{formatCurrency(item.totalPrice)}}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Invoice Totals -->
+                    <div class="row justify-content-end">
+                        <div class="col-md-4">
+                            <table class="table table-sm">
+                                <tr>
+                                    <td>Subtotal:</td>
+                                    <td class="text-end">{{formatCurrency(invoice.subtotal)}}</td>
+                                </tr>
+                                <tr>
+                                    <td>Tax ({{invoice.taxRate * 100}}%):</td>
+                                    <td class="text-end">{{formatCurrency(invoice.taxAmount)}}</td>
+                                </tr>
+                                <tr ng-if="invoice.discountAmount > 0">
+                                    <td>Discount:</td>
+                                    <td class="text-end text-success">-{{formatCurrency(invoice.discountAmount)}}</td>
+                                </tr>
+                                <tr class="table-dark">
+                                    <td><strong>Total Amount:</strong></td>
+                                    <td class="text-end"><strong>{{formatCurrency(invoice.totalAmount)}}</strong></td>
+                                </tr>
+                                <tr ng-if="invoice.paidAmount > 0">
+                                    <td>Amount Paid:</td>
+                                    <td class="text-end text-success">{{formatCurrency(invoice.paidAmount)}}</td>
+                                </tr>
+                                <tr ng-if="invoice.paidAmount < invoice.totalAmount && invoice.paidAmount > 0">
+                                    <td><strong>Amount Due:</strong></td>
+                                    <td class="text-end text-danger"><strong>{{formatCurrency(invoice.totalAmount - invoice.paidAmount)}}</strong></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Notes -->
+                    <div class="row" ng-if="invoice.notes">
+                        <div class="col-md-12">
+                            <h6 class="text-muted">Notes:</h6>
+                            <p>{{invoice.notes}}</p>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="row mt-4">
+                        <div class="col-md-12 text-center">
+                            <div class="btn-group">
+                                <a href="#!/invoices" class="btn btn-outline-secondary">
+                                    <i class="fas fa-arrow-left"></i> Back to Invoices
+                                </a>
+                                <button class="btn btn-success" ng-if="invoice.paymentStatus !== 'Paid'" ng-click="payInvoice(invoice._id)">
+                                    <i class="fas fa-credit-card"></i> Pay Now
+                                </button>
+                                <button class="btn btn-outline-primary" ng-click="downloadInvoice(invoice._id)">
+                                    <i class="fas fa-download"></i> Download PDF
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading -->
+            <div class="text-center py-5" ng-if="loading">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+
+            <!-- Error State -->
+            <div class="text-center py-5" ng-if="!loading && !invoice">
+                <i class="fas fa-exclamation-triangle fa-3x text-warning mb-3"></i>
+                <h3 class="text-muted">Invoice Not Found</h3>
+                <p class="text-muted">The invoice you're looking for doesn't exist or you don't have permission to view it.</p>
+                <a href="#!/invoices" class="btn btn-primary">
+                    <i class="fas fa-arrow-left"></i> Back to Invoices
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

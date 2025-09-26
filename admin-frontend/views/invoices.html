@@ -1,0 +1,41 @@
+<div class="container-fluid">
+    <h1 class="h3">Invoices Management</h1>
+    <p class="text-muted">Manage customer invoices</p>
+    
+    <div class="card">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Invoice #</th>
+                            <th>Customer</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Payment Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="invoice in invoices">
+                            <td>{{invoice.invoiceNumber}}</td>
+                            <td>{{invoice.user.firstName}} {{invoice.user.lastName}}</td>
+                            <td>{{invoice.createdAt | date:'MMM d, y'}}</td>
+                            <td>₹{{invoice.totalAmount}}</td>
+                            <td>
+                                <span class="badge" ng-class="{
+                                    'bg-success': invoice.paymentStatus === 'Paid',
+                                    'bg-warning': invoice.paymentStatus === 'Partially Paid',
+                                    'bg-danger': invoice.paymentStatus === 'Pending'
+                                }">{{invoice.paymentStatus}}</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div ng-if="loading" class="loading-spinner">
+        <div class="spinner-border text-primary"></div>
+    </div>
+</div>

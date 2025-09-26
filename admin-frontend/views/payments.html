@@ -1,0 +1,43 @@
+<div class="container-fluid">
+    <h1 class="h3">Payments Management</h1>
+    <p class="text-muted">Manage payment transactions</p>
+    
+    <div class="card">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Transaction ID</th>
+                            <th>Customer</th>
+                            <th>Amount</th>
+                            <th>Method</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="payment in payments">
+                            <td>{{payment.transactionId}}</td>
+                            <td>{{payment.user.firstName}} {{payment.user.lastName}}</td>
+                            <td>₹{{payment.amount}}</td>
+                            <td>{{payment.paymentMethod}}</td>
+                            <td>{{payment.paymentDate | date:'MMM d, y'}}</td>
+                            <td>
+                                <span class="badge" ng-class="{
+                                    'bg-success': payment.status === 'Success',
+                                    'bg-warning': payment.status === 'Pending',
+                                    'bg-danger': payment.status === 'Failed'
+                                }">{{payment.status}}</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div ng-if="loading" class="loading-spinner">
+        <div class="spinner-border text-primary"></div>
+    </div>
+</div>

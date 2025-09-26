@@ -1,0 +1,56 @@
+<div class="container-fluid">
+    <div class="row min-vh-100">
+        <div class="col-md-6 d-flex align-items-center justify-content-center bg-primary">
+            <div class="text-center text-white">
+                <i class="fas fa-car-side fa-4x mb-4"></i>
+                <h2 class="display-5 fw-bold mb-3">Welcome Back!</h2>
+                <p class="lead">Sign in to manage your vehicle services and bookings</p>
+            </div>
+        </div>
+        <div class="col-md-6 d-flex align-items-center justify-content-center">
+            <div class="w-100" style="max-width: 400px;">
+                <div class="card border-0 shadow">
+                    <div class="card-body p-5">
+                        <h3 class="card-title text-center mb-4">Sign In</h3>
+                        
+                        <form ng-submit="login()" novalidate>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email Address</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="fas fa-envelope"></i>
+                                    </span>
+                                    <input type="email" class="form-control" id="email" 
+                                           ng-model="loginData.email" required>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="password" class="form-label">Password</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="fas fa-lock"></i>
+                                    </span>
+                                    <input type="password" class="form-control" id="password" 
+                                           ng-model="loginData.password" required>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary w-100 mb-3" ng-disabled="loading">
+                                <span ng-if="loading" class="spinner-border spinner-border-sm me-2"></span>
+                                <i class="fas fa-sign-in-alt me-2" ng-if="!loading"></i>
+                                Sign In
+                            </button>
+                        </form>
+                        
+                        <div class="text-center">
+                            <p class="mb-0">Don't have an account? 
+                                <a href="#!/register" class="text-decoration-none">Sign up here</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

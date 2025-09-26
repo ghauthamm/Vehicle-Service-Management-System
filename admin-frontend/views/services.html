@@ -1,0 +1,84 @@
+<div class="container-fluid">
+    <h1 class="h3">Services Management</h1>
+    <p class="text-muted">Manage available services</p>
+    
+    <div class="card">
+        <div class="card-header d-flex justify-content-between">
+            <h5>Services</h5>
+            <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addServiceModal">
+                <i class="fas fa-plus"></i> Add Service
+            </button>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Duration</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="service in services">
+                            <td>{{service.name}}</td>
+                            <td><span class="badge bg-info">{{service.category}}</span></td>
+                            <td>₹{{service.price}}</td>
+                            <td>{{service.duration}} mins</td>
+                            <td><span class="badge bg-success">Active</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Service Modal -->
+    <div class="modal fade" id="addServiceModal">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5>Add New Service</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form ng-submit="createService()">
+                        <div class="mb-3">
+                            <label class="form-label">Service Name</label>
+                            <input type="text" class="form-control" ng-model="newService.name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Category</label>
+                            <select class="form-control" ng-model="newService.category" required>
+                                <option value="Maintenance">Maintenance</option>
+                                <option value="Repair">Repair</option>
+                                <option value="Inspection">Inspection</option>
+                                <option value="Cleaning">Cleaning</option>
+                                <option value="Parts Replacement">Parts Replacement</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Price (₹)</label>
+                            <input type="number" class="form-control" ng-model="newService.price" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Duration (minutes)</label>
+                            <input type="number" class="form-control" ng-model="newService.duration" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" ng-model="newService.description" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Create Service</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div ng-if="loading" class="loading-spinner">
+        <div class="spinner-border text-primary"></div>
+    </div>
+</div>

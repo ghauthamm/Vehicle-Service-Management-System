@@ -1,0 +1,80 @@
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="h3">Bookings Management</h1>
+            <p class="text-muted">Manage service bookings</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h5><i class="fas fa-calendar-check"></i> All Bookings</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Customer</th>
+                            <th>Vehicle</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Amount</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="booking in bookings">
+                            <td>{{booking.bookingId}}</td>
+                            <td>{{booking.user.firstName}} {{booking.user.lastName}}</td>
+                            <td>{{booking.vehicle.make}} {{booking.vehicle.model}}</td>
+                            <td>{{booking.appointmentDate | date:'MMM d, y'}}</td>
+                            <td>
+                                <span class="badge" ng-class="{
+                                    'bg-success': booking.status === 'Completed',
+                                    'bg-info': booking.status === 'Confirmed',
+                                    'bg-warning': booking.status === 'In Progress',
+                                    'bg-secondary': booking.status === 'Pending',
+                                    'bg-danger': booking.status === 'Cancelled'
+                                }">{{booking.status}}</span>
+                            </td>
+                            <td>₹{{booking.totalAmount}}</td>
+                            <td>
+                                <div class="btn-group btn-group-sm">
+                                    <button class="btn btn-success" 
+                                            ng-click="updateBookingStatus(booking, 'Confirmed')"
+                                            ng-if="booking.status === 'Pending'">
+                                        Confirm
+                                    </button>
+                                    <button class="btn btn-warning" 
+                                            ng-click="updateBookingStatus(booking, 'In Progress')"
+                                            ng-if="booking.status === 'Confirmed'">
+                                        Start
+                                    </button>
+                                    <button class="btn btn-info" 
+                                            ng-click="updateBookingStatus(booking, 'Completed')"
+                                            ng-if="booking.status === 'In Progress'">
+                                        Complete
+                                    </button>
+                                    <button class="btn btn-danger" 
+                                            ng-click="updateBookingStatus(booking, 'Cancelled')"
+                                            ng-if="booking.status !== 'Completed' && booking.status !== 'Cancelled'">
+                                        Cancel
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading -->
+    <div ng-if="loading" class="loading-spinner">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+</div>

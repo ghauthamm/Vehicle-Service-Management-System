@@ -1,0 +1,71 @@
+<div class="container py-4">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="h1">Our Services</h2>
+                <div class="d-flex gap-2">
+                    <select class="form-select" ng-model="selectedCategory" ng-change="filterByCategory()">
+                        <option value="">All Categories</option>
+                        <option value="Repair">Repair</option>
+                        <option value="Maintenance">Maintenance</option>
+                        <option value="Inspection">Inspection</option>
+                        <option value="Detailing">Detailing</option>
+                        <option value="Dent Repair">Dent Repair</option>
+                        <option value="Tire Service">Tire Service</option>
+                        <option value="Battery Service">Battery Service</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Grid -->
+    <div class="row" ng-if="services.length > 0">
+        <div class="col-md-4 mb-4" ng-repeat="service in services">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <h5 class="card-title">{{service.name}}</h5>
+                        <span class="badge bg-primary">{{service.category}}</span>
+                    </div>
+                    <p class="card-text text-muted">{{service.description}}</p>
+                    <div class="mb-3">
+                        <small class="text-muted">Duration: </small>
+                        <strong>{{service.duration}} minutes</strong>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="text-primary mb-0">₹{{service.price}}</h5>
+                        </div>
+                        <div class="btn-group">
+                            <a href="#!/services/{{service._id}}" class="btn btn-outline-primary btn-sm">
+                                View Details
+                            </a>
+                            <button class="btn btn-primary btn-sm" ng-click="bookService(service)" ng-if="isAuthenticated">
+                                Book Now
+                            </button>
+                            <a href="#!/login" class="btn btn-primary btn-sm" ng-if="!isAuthenticated">
+                                Login to Book
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading -->
+    <div class="text-center py-5" ng-if="loading">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+
+    <!-- No Services -->
+    <div class="text-center py-5" ng-if="!loading && services.length === 0">
+        <i class="fas fa-tools fa-3x text-muted mb-3"></i>
+        <h3 class="text-muted">No Services Available</h3>
+        <p class="text-muted">Please check back later for available services.</p>
+    </div>
+</div>

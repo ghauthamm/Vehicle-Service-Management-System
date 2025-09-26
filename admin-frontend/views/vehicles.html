@@ -1,0 +1,35 @@
+<div class="container-fluid">
+    <h1 class="h3">Vehicles Management</h1>
+    <p class="text-muted">View all registered vehicles</p>
+    
+    <div class="card">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Owner</th>
+                            <th>Vehicle</th>
+                            <th>Registration</th>
+                            <th>Year</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="vehicle in vehicles">
+                            <td>{{vehicle.owner.firstName}} {{vehicle.owner.lastName}}</td>
+                            <td>{{vehicle.make}} {{vehicle.model}}</td>
+                            <td>{{vehicle.registrationNumber}}</td>
+                            <td>{{vehicle.year}}</td>
+                            <td><span class="badge bg-success">Active</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div ng-if="loading" class="loading-spinner">
+        <div class="spinner-border text-primary"></div>
+    </div>
+</div>

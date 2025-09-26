@@ -1,0 +1,101 @@
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card border-0 shadow">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="h3 mb-0">Add New Vehicle</h2>
+                        <a href="#!/vehicles" class="btn btn-outline-secondary">
+                            <i class="fas fa-arrow-left me-2"></i>
+                            Back to Vehicles
+                        </a>
+                    </div>
+                    
+                    <form ng-submit="addVehicle()" novalidate>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="make" class="form-label">Make *</label>
+                                <input type="text" class="form-control" id="make" 
+                                       ng-model="vehicleData.make" required
+                                       placeholder="e.g., Toyota, Honda, BMW">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="model" class="form-label">Model *</label>
+                                <input type="text" class="form-control" id="model" 
+                                       ng-model="vehicleData.model" required
+                                       placeholder="e.g., Camry, Civic, X5">
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="year" class="form-label">Year *</label>
+                                <input type="number" class="form-control" id="year" 
+                                       ng-model="vehicleData.year" required
+                                       min="1990" max="2025" placeholder="2023">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="color" class="form-label">Color *</label>
+                                <input type="text" class="form-control" id="color" 
+                                       ng-model="vehicleData.color" required
+                                       placeholder="e.g., Red, Blue, White">
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="licensePlate" class="form-label">License Plate *</label>
+                                <input type="text" class="form-control" id="licensePlate" 
+                                       ng-model="vehicleData.licensePlate" required
+                                       placeholder="e.g., ABC-1234" style="text-transform: uppercase;">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="vin" class="form-label">VIN Number</label>
+                                <input type="text" class="form-control" id="vin" 
+                                       ng-model="vehicleData.vin"
+                                       placeholder="17-character VIN number" maxlength="17">
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="fuelType" class="form-label">Fuel Type *</label>
+                                <select class="form-select" id="fuelType" 
+                                        ng-model="vehicleData.fuelType" required>
+                                    <option value="">Select Fuel Type</option>
+                                    <option value="Petrol">Petrol</option>
+                                    <option value="Diesel">Diesel</option>
+                                    <option value="Electric">Electric</option>
+                                    <option value="Hybrid">Hybrid</option>
+                                    <option value="CNG">CNG</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="mileage" class="form-label">Current Mileage (km)</label>
+                                <input type="number" class="form-control" id="mileage" 
+                                       ng-model="vehicleData.mileage" min="0"
+                                       placeholder="e.g., 50000">
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="notes" class="form-label">Notes</label>
+                            <textarea class="form-control" id="notes" rows="3"
+                                      ng-model="vehicleData.notes"
+                                      placeholder="Any additional information about your vehicle..."></textarea>
+                        </div>
+                        
+                        <div class="d-flex justify-content-end gap-2">
+                            <a href="#!/vehicles" class="btn btn-outline-secondary">Cancel</a>
+                            <button type="submit" class="btn btn-primary" ng-disabled="loading">
+                                <span ng-if="loading" class="spinner-border spinner-border-sm me-2"></span>
+                                <i class="fas fa-save me-2" ng-if="!loading"></i>
+                                Add Vehicle
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

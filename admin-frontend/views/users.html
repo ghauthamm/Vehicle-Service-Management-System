@@ -1,0 +1,57 @@
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="h3">Users Management</h1>
+            <p class="text-muted">Manage registered users</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h5><i class="fas fa-users"></i> All Users</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Joined</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="user in users">
+                            <td>{{user.firstName}} {{user.lastName}}</td>
+                            <td>{{user.email}}</td>
+                            <td>{{user.phone}}</td>
+                            <td>{{user.createdAt | date:'MMM d, y'}}</td>
+                            <td>
+                                <span class="badge" ng-class="user.isActive ? 'bg-success' : 'bg-danger'">
+                                    {{user.isActive ? 'Active' : 'Inactive'}}
+                                </span>
+                            </td>
+                            <td>
+                                <button class="btn btn-sm" 
+                                        ng-class="user.isActive ? 'btn-warning' : 'btn-success'"
+                                        ng-click="toggleUserStatus(user)">
+                                    {{user.isActive ? 'Deactivate' : 'Activate'}}
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading -->
+    <div ng-if="loading" class="loading-spinner">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+</div>
